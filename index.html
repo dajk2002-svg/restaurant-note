@@ -92,7 +92,7 @@ label{display:block;font-size:.95rem;color:var(--mute);margin:1rem 0 .35rem;font
 (function(){
 var SB_URL="https://trpxzfsuryvlkhteorfu.supabase.co";
 var SB_KEY="sb_publishable_ydWg5-EJGjsF2G5PjyUsuQ_xvkK7oYf";
-var sb=null,uid=null;
+var sb=null,uid=null,signMsg="";
 var CATS=["한식","중식","일식","양식","분식","카페·디저트","술집","기타"];
 var items=[],cat="전체",rating=5,db=null,editId=null,photo="",pid="",assets=null,LS="matjip:v1";
 var $=function(id){return document.getElementById(id)};
@@ -156,7 +156,7 @@ function renderList(){
 function load(){
   if(!sb)return;
   sb.from("places").select("*").order("created_at",{ascending:false}).then(function(x){
-    if(x.error){$("note").textContent="목록을 불러오지 못했어요.";return}
+    if(x.error){$("note").textContent=(signMsg?signMsg+" / ":"")+"목록 오류: "+x.error.message;return}
     items=x.data.map(function(r){r.at=Date.parse(r.created_at);return r});
     $("note").textContent="링크를 받은 모두가 함께 보고 등록해요. 수정은 내가 등록한 맛집만 할 수 있어요.";
     renderList();
@@ -220,7 +220,7 @@ else{
   sb.auth.getSession().then(function(r){
     if(r.data&&r.data.session)return r.data.session;
     return sb.auth.signInAnonymously().then(function(x){if(x.error)throw x.error;return x.data.session});
-  }).then(function(ses){uid=ses.user.id;load()}).catch(function(e){$("note").textContent="로그인 연결 실패: "+(e.message||e);load()});
+  }).then(function(ses){uid=ses.user.id;load()}).catch(function(e){signMsg="로그인 연결 실패: "+(e.message||e);$("note").textContent=signMsg;load()});
   document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
 }
 })();
