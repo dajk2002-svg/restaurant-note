@@ -4,94 +4,126 @@
 <meta charset="utf-8">
 <title>나만의 맛집 지도</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADRUlEQVR42u3dMXLbShBFUROl0Iq9NmuBXpsVewMOVOXAYpEYakD06zk3RvETg/N7AEqiL79/fv8mXWuzBIJDcAgOwSE4BIfgEByCQ3BIcAgOwSE4BIfgEByCQ3AIDgkOwSE4BIfgGOjHrz+HHg9Htoz913v0eDjMDPXC8d+VvnvhR49XKo6rl/bG9R49XsE43t9ehzaO0ePlUVZNcRgecPABBx9wCA7DAw4+4Ij2Mev4Nbu0+R7SoTnxwJBY0NOl05fUPn9f6C3m0uwbjE+8b+gHxeSgpDuOgg8aDYhk43jMxOfLtvNmdtZ/Do6KMm5cp6uvdve67nwPoT4icdy9JO9vr7M+Adt/Xfe8KzhOk7FzFzjOx+g7hOMZMo7+BP2Bizrxpc7qJV1G2bX+eGPRP68Jnhw7WZw4PD6/Zta2EvaDt3+Lu3+VK/zM9uM13ZAuerPSMr8JpuVx+IUgOPiAY7aPWcfDsdDt6qzj4bC5wMHHMj5sK4LD8ICDDzj4gENwGB5w8AFHIx+zjoejYYt/rA6HzQUOPuAQHIYHHHzA4ckWDk+2cNhcuviAgw84BIfhAQcfcPABh+AwPMKGBxxf8nHjs9HR4+Fo5ePulR49Ho7mG82s4+FINTH6jWS+wVieVgSHBIfgEByCQ3AIDsEhOASH4BAcEhyCQ3AIDsEhOASH4BAcWq+XWS+01L/GW78pfyljcggOwSE4BIfgUM0O/Ct7D7dZD64mh+AQHErFsci/r9n1hsPkEByCQ3AIDvXG4YEl91HF5BAcgkNhONx25K6tySE4VBOHnSV0VU0OnY3D8EhcT5NDcKgyDjtL3EqaHKqBw/DIWkOTQ2VwGB5Bq7e1P0MybCvqgsPwiFixbamzJcO2onwchkfxVdqWPXMyArYVPsqujHsO1cZheNRck81akBGwrfBRbR0262IFYm5IV/ZR7dw3a+Sswx5lV/NR83wP/HrrKbX/juzK/xts1s7ZpeJo7KP+eVXfVlpuMSncN2vqLDpMjvQREod7s8rec6vJkTVCcnfDbBzFiaTfJHXAUU1Jm2fvVjhOJ9LsI5mGOJ6vpOvHdJ1xHAplhR8NroLji1zW/C2CdXHobv40QXAIDk3sL14AzBTB+7MlAAAAAElFTkSuQmCC">
-<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADRUlEQVR42u3dMXLbShBFUROl0Iq9NmuBXpsVewMOVOXAYpEYakD06zk3RvETg/N7AEqiL79/fv8mXWuzBIJDcAgOwSE4BIfgEByCQ3BIcAgOwSE4BIfgEByCQ3AIDgkOwSE4BIfgGOjHrz+HHg9Htoz913v0eDjMDPXC8d+VvnvhR49XKo6rl/bG9R49XsE43t9ehzaO0ePlUVZNcRgecPABBx9wCA7DAw4+4Ij2Mev4Nbu0+R7SoTnxwJBY0NOl05fUPn9f6C3m0uwbjE+8b+gHxeSgpDuOgg8aDYhk43jMxOfLtvNmdtZ/Do6KMm5cp6uvdve67nwPoT4icdy9JO9vr7M+Adt/Xfe8KzhOk7FzFzjOx+g7hOMZMo7+BP2Bizrxpc7qJV1G2bX+eGPRP68Jnhw7WZw4PD6/Zta2EvaDt3+Lu3+VK/zM9uM13ZAuerPSMr8JpuVx+IUgOPiAY7aPWcfDsdDt6qzj4bC5wMHHMj5sK4LD8ICDDzj4gENwGB5w8AFHIx+zjoejYYt/rA6HzQUOPuAQHIYHHHzA4ckWDk+2cNhcuviAgw84BIfhAQcfcPABh+AwPMKGBxxf8nHjs9HR4+Fo5ePulR49Ho7mG82s4+FINTH6jWS+wVieVgSHBIfgEByCQ3AIDsEhOASH4BAcEhyCQ3AIDsEhOASH4BAcWq+XWS+01L/GW78pfyljcggOwSE4BIfgUM0O/Ct7D7dZD64mh+AQHErFsci/r9n1hsPkEByCQ3AIDvXG4YEl91HF5BAcgkNhONx25K6tySE4VBOHnSV0VU0OnY3D8EhcT5NDcKgyDjtL3EqaHKqBw/DIWkOTQ2VwGB5Bq7e1P0MybCvqgsPwiFixbamzJcO2onwchkfxVdqWPXMyArYVPsqujHsO1cZheNRck81akBGwrfBRbR0262IFYm5IV/ZR7dw3a+Sswx5lV/NR83wP/HrrKbX/juzK/xts1s7ZpeJo7KP+eVXfVlpuMSncN2vqLDpMjvQREod7s8rec6vJkTVCcnfDbBzFiaTfJHXAUU1Jm2fvVjhOJ9LsI5mGOJ6vpOvHdJ1xHAplhR8NroLji1zW/C2CdXHobv40QXAIDk3sL14AzBTB+7MlAAAAAElFTkSuQmCC">
-<meta name="theme-color" content="#e8590c">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACy0lEQVR42u3dwVEjMRCGUawiD4fgCHwlJIIgJK4kxp1y2ZY9g/tvve+s2trRvG15hgUOx/PpTbrUsAWCQ3AIDsEhOASH4BAcgkNwSHAIDsEhOASH4BAcgkNwCA4JDsEhOASH4Jjo+/O863o4smXcf79n18NhZqgXjj93+uaNn12vVBwXb+2V+z27XsE4Pr5+pg6O2fXyKKumOAwPOPiAgw84BIfhAQcfcET72Go9HA3z9Rc4HC5w8AGH4DA84OADDk+2cHiyhcPhwkfvycEHHILD8ICDDzj4gENwGB5w8LGWj7WOFa/V4ZjOa3U4HC5w8AGH4DA84OADDj7gEByGR+vhYXLwAcdDPrZaD0fDFn+tDofDBQ4+4BAchgccfMDhyRYOT7ZwOFy6+ICDDzgEh+EBBx9w8AGH4DA8woYHHE/5uPJudHY9HK183LzTs+vhaH7QbLUejlQT99/p2fWlOhzPJ7dcJofgEByCQ3AIDsEhOASH4JDgEByCQ3AIDsEhOASH4BAcEhyCQw/2vtUftOCveq/cJt8pY3IIDsEhOASH4FDNdvwuew+3WQ+uJofgEBxKxbHI79fs+oHD5BAcgkNwCA71xuGBJfdRxeQQHIJDYTh87MjdW5NDcKgmDidL6K6aHHo1DsMjcT9NDsGhyjicLHE7aXKoBg7DI2sPTQ6VwWF4BO3eaH+FZDhW1AWH4RGxY2OpqyXDsaJ8HIZH8V0ay145GQHHCh9ld8ZnDtXGYXjU3JNhL8gIOFb4qLYPw77YgZgPpCv7qHbtwx656rBH2dV81LzeHX+89Sa1/xnZlf8ZDHvn6lJxNPZR/7qqHystj5gU7sOeuooOkyN9hMThHnbZ37nV5MgaIbmnYTaO4kTSPyR1wFFNSZtn71Y4Xk6k2SuZhjj+X0nX13SdcewKZYUvDa6C40kua/4vgnVx6Ga+NUFwCA5t2C+Fk5KWhIAQgQAAAABJRU5ErkJggg==">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACy0lEQVR42u3dwVEjMRCGUawiD4fgCHwlJIIgJK4kxp1y2ZY9g/tvve+s2trRvG15hgUOx/PpTbrUsAWCQ3AIDsEhOASH4BAcgkNwSHAIDsEhOASH4BAcgkNwCA4JDsEhOASH4Jjo+/O863o4smXcf79n18NhZqgXjj93+uaNn12vVBwXb+2V+z27XsE4Pr5+pg6O2fXyKKumOAwPOPiAgw84BIfhAQcfcET72Go9HA3z9Rc4HC5w8AGH4DA84OADDk+2cHiyhcPhwkfvycEHHILD8ICDDzj4gENwGB5w8LGWj7WOFa/V4ZjOa3U4HC5w8AGH4DA84OADDj7gEByGR+vhYXLwAcdDPrZaD0fDFn+tDofDBQ4+4BAchgccfMDhyRYOT7ZwOFy6+ICDDzgEh+EBBx9w8AGH4DA8woYHHE/5uPJudHY9HK183LzTs+vhaH7QbLUejlQT99/p2fWlOhzPJ7dcJofgEByCQ3AIDsEhOASH4JDgEByCQ3AIDsEhOASH4BAcEhyCQw/2vtUftOCveq/cJt8pY3IIDsEhOASH4FDNdvwuew+3WQ+uJofgEBxKxbHI79fs+oHD5BAcgkNwCA71xuGBJfdRxeQQHIJDYTh87MjdW5NDcKgmDidL6K6aHHo1DsMjcT9NDsGhyjicLHE7aXKoBg7DI2sPTQ6VwWF4BO3eaH+FZDhW1AWH4RGxY2OpqyXDsaJ8HIZH8V0ay145GQHHCh9ld8ZnDtXGYXjU3JNhL8gIOFb4qLYPw77YgZgPpCv7qHbtwx656rBH2dV81LzeHX+89Sa1/xnZlf8ZDHvn6lJxNPZR/7qqHystj5gU7sOeuooOkyN9hMThHnbZ37nV5MgaIbmnYTaO4kTSPyR1wFFNSZtn71Y4Xk6k2SuZhjj+X0nX13SdcewKZYUvDa6C40kua/4vgnVx6Ga+NUFwCA5t2C+Fk5KWhIAQgQAAAABJRU5ErkJggg==">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22%EB%82%98%EB%A7%8C%EC%9D%98%20%EB%A7%9B%EC%A7%91%20%EC%A7%80%EB%8F%84%22%2C%20%22short_name%22%3A%20%22%EB%A7%9B%EC%A7%91%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22background_color%22%3A%20%22%23faf8f4%22%2C%20%22theme_color%22%3A%20%22%231f3d2f%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACy0lEQVR42u3dwVEjMRCGUawiD4fgCHwlJIIgJK4kxp1y2ZY9g/tvve%2Bs2trRvG15hgUOx/PpTbrUsAWCQ3AIDsEhOASH4BAcgkNwSHAIDsEhOASH4BAcgkNwCA4JDsEhOASH4Jjo%2B/O863o4smXcf79n18NhZqgXjj93%2BuaNn12vVBwXb%2B2V%2Bz27XsE4Pr5%2Bpg6O2fXyKKumOAwPOPiAgw84BIfhAQcfcET72Go9HA3z9Rc4HC5w8AGH4DA84OADDk%2B2cHiyhcPhwkfvycEHHILD8ICDDzj4gENwGB5w8LGWj7WOFa/V4ZjOa3U4HC5w8AGH4DA84OADDj7gEByGR%2BvhYXLwAcdDPrZaD0fDFn%2BtDofDBQ4%2B4BAchgccfMDhyRYOT7ZwOFy6%2BICDDzgEh%2BEBBx9w8AGH4DA8woYHHE/5uPJudHY9HK183LzTs%2BvhaH7QbLUejlQT99/p2fWlOhzPJ7dcJofgEByCQ3AIDsEhOASH4JDgEByCQ3AIDsEhOASH4BAcEhyCQw/2vtUftOCveq/cJt8pY3IIDsEhOASH4FDNdvwuew%2B3WQ%2BuJofgEBxKxbHI79fs%2BoHD5BAcgkNwCA71xuGBJfdRxeQQHIJDYTh87MjdW5NDcKgmDidL6K6aHHo1DsMjcT9NDsGhyjicLHE7aXKoBg7DI2sPTQ6VwWF4BO3eaH%2BFZDhW1AWH4RGxY2OpqyXDsaJ8HIZH8V0ay145GQHHCh9ld8ZnDtXGYXjU3JNhL8gIOFb4qLYPw77YgZgPpCv7qHbtwx656rBH2dV81LzeHX%2B89Sa1/xnZlf8ZDHvn6lJxNPZR/7qqHystj5gU7sOeuooOkyN9hMThHnbZ37nV5MgaIbmnYTaO4kTSPyR1wFFNSZtn71Y4Xk6k2SuZhjj%2BX0nX13SdcewKZYUvDa6C40kua/4vgnVx6Ga%2BNUFwCA5t2C%2BFk5KWhIAQgQAAAABJRU5ErkJggg%3D%3D%22%2C%20%22sizes%22%3A%20%22180x180%22%2C%20%22type%22%3A%20%22image/png%22%7D%5D%7D">
+<meta name="theme-color" content="#1f3d2f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="맛집">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<!-- Supabase JS 라이브러리 추가 -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#fff8f1;--card:#fff;--ink:#2b2118;--mute:#7a6a5c;--line:#ecdccb;--pri:#e8590c;--pri-ink:#fff;--star:#f59f00;
+:root{--bg:#faf8f4;--card:#fff;--ink:#1a1a1a;--mute:#55524c;--line:#e2ddd3;--pri:#1f3d2f;--pri-ink:#fff;--star:#b8862b;--shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.06);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1713;--card:#2a221b;--ink:#f5ebe0;--mute:#b3a292;--line:#42372d;--pri:#ff8a4c;--pri-ink:#1c1713}}
-:root[data-theme="dark"]{--bg:#1c1713;--card:#2a221b;--ink:#f5ebe0;--mute:#b3a292;--line:#42372d;--pri:#ff8a4c;--pri-ink:#1c1713}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121211;--card:#1d1d1b;--ink:#f4f2ed;--mute:#bcb8ae;--line:#36342f;--pri:#d9b36c;--pri-ink:#1a1a1a;--star:#d9b36c;--shadow:0 1px 2px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#121211;--card:#1d1d1b;--ink:#f4f2ed;--mute:#bcb8ae;--line:#36342f;--pri:#d9b36c;--pri-ink:#1a1a1a;--star:#d9b36c;--shadow:0 1px 2px rgba(0,0,0,.4)}
+html{font-size:clamp(18px,1.2vw + 12px,22px);-webkit-text-size-adjust:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
-main{max-width:640px;margin:0 auto;padding:16px}
-h1{font-size:22px;margin:4px 0 2px}
-.sub{color:var(--mute);margin:0 0 14px;font-size:14px}
-.bar{display:flex;gap:8px;margin-bottom:10px}
-input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-textarea{resize:vertical;min-height:64px}
-button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--pri);color:var(--pri-ink);font-weight:600}
-button.ghost{background:transparent;color:var(--mute);border:1px solid var(--line);font-weight:500;padding:6px 10px;font-size:13px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
-.chip{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500;padding:6px 12px;border-radius:99px;font-size:14px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:0 auto;padding:0 1.1rem 1.4rem}
+.hero{background:linear-gradient(160deg,#1f3d2f,#2c5744);padding:calc(1.9rem + env(safe-area-inset-top,0px)) 1.3rem 3.4rem;margin-top:calc(-1 * env(safe-area-inset-top,0px));border-radius:0 0 30px 30px}
+.hero-in{max-width:680px;margin:0 auto}
+.kick{color:#d9b36c;letter-spacing:.22em;font-size:.78rem;font-weight:600}
+.hero h1{color:#f6ecd6;margin:.4rem 0 .45rem}
+.hero .sub{color:#d3ded6;margin:0}
+.ph.cp{margin:-1.2rem -1.2rem 1.1rem;width:calc(100% + 2.4rem);max-height:230px;border-radius:18px 18px 0 0}
+h1{font:700 1.9rem/1.25 "Noto Serif KR","Nanum Myeongjo","Apple Myungjo",Georgia,serif;letter-spacing:-.01em;margin:.3rem 0 .2rem}
+.sub{color:var(--mute);margin:0 0 1.3rem;font-size:1rem}
+.bar{margin:-1.7rem 0 1rem;position:relative;z-index:5}
+.bar input{-webkit-appearance:none;appearance:none;border-color:transparent;box-shadow:0 8px 24px rgba(0,0,0,.14);padding-left:1.2rem}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;min-height:3rem}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);outline-offset:1px}
+textarea{resize:vertical;min-height:5.5rem}
+button{font:inherit;font-size:1rem;cursor:pointer;border:0;border-radius:12px;padding:.8rem 1.2rem;min-height:3rem;background:var(--pri);color:var(--pri-ink);font-weight:600}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500;padding:.5rem .95rem;min-height:2.5rem;font-size:.95rem}
+.chips{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.6rem;margin-bottom:.8rem}
+.chip{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500;padding:.5rem 1.05rem;min-height:2.6rem;border-radius:99px;font-size:.95rem}
 .chip.on{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
-.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.name{font-weight:700;font-size:18px;margin:0}
-.tag{display:inline-block;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--mute);margin-right:4px}
-.stars{color:var(--star);letter-spacing:1px;white-space:nowrap}
-.meta{color:var(--mute);font-size:14px;margin:4px 0}
-.memo{margin:6px 0 0;white-space:pre-wrap;word-break:break-word}
-.foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.empty{text-align:center;color:var(--mute);padding:36px 8px}
-dialog{border:0;border-radius:16px;padding:18px;width:min(92vw,520px);background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:rgba(0,0,0,.45)}
-label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
-.row{display:flex;gap:8px}.row>*{flex:1}
-.pick{display:flex;gap:4px;font-size:30px;cursor:pointer;user-select:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.top{display:flex;justify-content:space-between;gap:.8rem;align-items:flex-start}
+.name{font:700 1.35rem/1.3 "Noto Serif KR","Nanum Myeongjo","Apple Myungjo",Georgia,serif;margin:0}
+.tag{display:inline-block;font-size:.85rem;font-weight:600;background:color-mix(in srgb,var(--star) 16%,transparent);border-radius:99px;padding:.08rem .7rem;color:var(--ink);margin-right:.5rem}
+.stars{color:var(--star);font-size:1.15rem;letter-spacing:.05em;white-space:nowrap}
+.meta{color:var(--mute);font-size:1rem;margin:.5rem 0 0}
+.memo{margin:.8rem 0 0;white-space:pre-wrap;word-break:break-word;font-size:1.05rem;line-height:1.7}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.foot .meta{margin:0;font-size:.9rem}
+.empty{text-align:center;color:var(--mute);padding:3rem 1rem;font-size:1.05rem;white-space:pre-line;border:1.5px dashed var(--line);border-radius:18px;background:var(--card)}
+dialog{border:0;border-radius:22px;padding:1.4rem;width:min(94vw,540px);background:var(--card);color:var(--ink);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+label{display:block;font-size:.95rem;color:var(--mute);margin:1rem 0 .35rem;font-weight:500}
+.row{display:flex;gap:.7rem}.row>*{flex:1}
+.pick{display:flex;gap:.3rem;font-size:2.3rem;line-height:1;cursor:pointer;user-select:none}
 .pick span{color:var(--line)}.pick span.on{color:var(--star)}
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 14px rgba(0,0,0,.25);border-radius:99px;padding:14px 20px;font-size:16px;z-index:100}
-.note{font-size:12px;color:var(--mute);text-align:center;margin:18px 0 70px}
+.fab{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));box-shadow:0 8px 24px rgba(0,0,0,.28);border-radius:99px;padding:.95rem 1.6rem;font-size:1.05rem}
+.ph{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin-top:.8rem}
+.ph[hidden]{display:none}
+.note{font-size:.85rem;color:var(--mute);text-align:center;margin:1.5rem 0 5rem}
 </style>
 </head>
 <body>
+<header class="hero"><div class="hero-in"><div class="kick">RESTAURANT NOTE</div>
+  <h1>나만의 맛집 지도</h1>
+  <p class="sub" id="sub">맛집을 등록하고 함께 나눠요</p></div></header>
 <main>
-  <h1>🍜 우리의 맛집 지도</h1>
-  <p class="sub" id="sub">맛집을 등록하고 함께 나눠요</p>
-  <div class="bar"><input id="q" type="search" placeholder="가게 이름, 메뉴, 지역 검색"></div>
+  <div class="bar"><input id="q" type="text" enterkeyhint="search" autocomplete="off" placeholder="가게 이름, 메뉴, 지역(시·도) 검색"></div>
   <div class="chips" id="chips"></div>
-  <div id="list">불러오는 중...</div>
-  <p class="note" id="note">연결 중…</p>
+  <div id="list"></div>
+  <p class="note" id="note"></p>
 </main>
 <button class="fab" id="add">＋ 맛집 등록</button>
 
 <dialog id="dlg">
-  <h2 id="dlg-title" style="margin:0 0 4px;font-size:19px">맛집 등록</h2>
-  <input type="hidden" id="fId" />
+  <h2 id="dTitle" style="margin:0 0 .3rem;font:700 1.4rem/1.3 Georgia,'Noto Serif KR',serif">맛집 등록</h2>
   <label>가게 이름 *</label><input id="fName" maxlength="40">
   <div class="row">
     <div><label>종류</label><select id="fCat"></select></div>
     <div><label>지역/위치</label><input id="fLoc" maxlength="40" placeholder="예: 강남역 3번 출구"></div>
   </div>
   <label>대표 메뉴</label><input id="fMenu" maxlength="40" placeholder="예: 돼지국밥">
+  <label>메뉴 사진</label><input id="fPhoto" type="file" accept="image/*"><img id="fPrev" class="ph" hidden alt="">
   <label>별점</label><div class="pick" id="fStars"></div>
   <label>한줄평</label><textarea id="fMemo" maxlength="300" placeholder="맛, 분위기, 가격 등을 적어주세요"></textarea>
-  <div class="row" style="margin-top:14px">
-    <button class="ghost" id="cancel" type="button" style="font-size:16px;padding:10px">취소</button>
-    <button id="save" type="button">등록하기</button>
-  </div>
+  <div class="row" style="margin-top:14px"><button class="ghost" id="cancel" type="button" >취소</button><button id="save" type="button">등록하기</button></div>
 </dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 (function(){
+var SB_URL="https://trpxzfsuryvlkhteorfu.supabase.co";
+var SB_KEY="sb_publishable_ydWg5-EJGjsF2G5PjyUsuQ_xvkK7oYf";
+var sb=null,uid=null;
 var CATS=["한식","중식","일식","양식","분식","카페·디저트","술집","기타"];
-var items=[],cat="전체",rating=5;
+var items=[],cat="전체",rating=5,db=null,editId=null,photo="",pid="",assets=null,LS="matjip:v1";
 var $=function(id){return document.getElementById(id)};
+function lsGet(){try{return JSON.parse(localStorage.getItem(LS)||"[]")}catch(e){return[]}}
+function lsSet(){try{localStorage.setItem(LS,JSON.stringify(items))}catch(e){}}
 function stars(n){return "★".repeat(n)+"☆".repeat(5-n)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 
-// Supabase 연결 설정
-const SUPABASE_URL = 'https://trpxzfsuryvlkhteorfu.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_ydWg5-EJGjsF2G5PjyUsuQ_xvkK7oYf'; // 수파베이스 anon 키 입력
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
+var RG={"S":["대구광역시 대구시 대구","대전광역시 대전시 대전","부산광역시 부산시 부산","인천광역시 인천시 인천","광주광역시 광주시","경기도 경기","울산광역시 울산시 울산","세종특별자치시 세종시 세종","충청북도 충북","충청남도 충남","전라남도 전남","경상북도 경북","경상남도 경남","서울특별시 서울시 서울","제주특별자치도 제주도 제주","전북특별자치도 전라북도 전북","강원특별자치도 강원도 강원"],"G":[[0,"서구"],[1,"유성구"],[0,"동구"],[2,"중구"],[2,"서구"],[2,"동구"],[2,"영도구"],[2,"부산진구"],[2,"동래구"],[2,"남구"],[2,"북구"],[2,"해운대구"],[2,"사하구"],[2,"금정구"],[2,"강서구"],[2,"연제구"],[2,"수영구"],[2,"사상구"],[2,"기장군"],[0,"중구"],[0,"남구"],[0,"북구"],[0,"수성구"],[0,"달서구"],[0,"달성군"],[3,"중구"],[3,"동구"],[3,"미추홀구"],[3,"연수구"],[3,"남동구"],[3,"부평구"],[3,"계양구"],[3,"서구"],[3,"강화군"],[3,"옹진군"],[4,"동구"],[4,"서구"],[4,"남구"],[4,"북구"],[4,"광산구"],[1,"동구"],[1,"중구"],[1,"서구"],[1,"대덕구"],[5,"하남시"],[6,"중구"],[6,"남구"],[6,"동구"],[6,"북구"],[6,"울주군"],[7,"세종"],[7,"조치원읍"],[7,"연기면"],[7,"연동면"],[7,"부강면"],[7,"금남면"],[7,"장군면"],[7,"연서면"],[7,"전의면"],[7,"전동면"],[7,"소정면"],[5,"수원시 영통구"],[5,"수원시 팔달구"],[5,"수원시 장안구"],[5,"수원시 권선구"],[5,"성남시 수정구"],[5,"성남시 중원구"],[5,"성남시 분당구"],[5,"의정부시"],[5,"안양시 만안구"],[5,"안양시 동안구"],[5,"광명시"],[5,"평택시"],[5,"의왕시"],[5,"동두천시"],[5,"안산시 상록구"],[5,"안산시 단원구"],[5,"고양시 덕양구"],[5,"고양시 일산동구"],[5,"고양시 일산서구"],[5,"과천시"],[5,"구리시"],[5,"남양주시"],[5,"오산시"],[5,"시흥시"],[5,"군포시"],[5,"용인시 처인구"],[5,"용인시 기흥구"],[5,"용인시 수지구"],[5,"파주시"],[5,"이천시"],[5,"안성시"],[5,"김포시"],[5,"화성시 동탄구"],[8,"음성군"],[5,"광주시"],[5,"양주시"],[5,"포천시"],[5,"여주시"],[5,"양평군"],[5,"연천군"],[5,"가평군"],[8,"청주시 상당구"],[8,"청주시 흥덕구"],[8,"괴산군"],[8,"충주시"],[8,"제천시"],[8,"보은군"],[8,"옥천군"],[8,"영동군"],[8,"증평군"],[8,"진천군"],[8,"단양군"],[9,"천안시 동남구"],[9,"금산군"],[9,"천안시 서북구"],[9,"공주시"],[9,"보령시"],[9,"아산시"],[9,"서산시"],[9,"논산시"],[9,"부여군"],[9,"계룡시"],[9,"당진시"],[9,"예산군"],[9,"서천군"],[9,"청양군"],[9,"홍성군"],[9,"태안군"],[5,"화성시 효행구"],[5,"화성시 병점구"],[5,"화성시 만세구"],[10,"목포시"],[11,"예천군"],[10,"곡성군"],[10,"화순군"],[10,"여수시"],[10,"순천시"],[10,"나주시"],[10,"광양시"],[10,"담양군"],[10,"구례군"],[10,"고흥군"],[10,"완도군"],[10,"보성군"],[10,"장흥군"],[10,"강진군"],[10,"해남군"],[10,"영암군"],[10,"무안군"],[10,"함평군"],[10,"영광군"],[10,"장성군"],[11,"포항시 남구"],[10,"진도군"],[10,"신안군"],[11,"경산시"],[11,"구미시"],[11,"포항시 북구"],[11,"경주시"],[11,"김천시"],[11,"안동시"],[11,"영주시"],[11,"영천시"],[11,"상주시"],[11,"문경시"],[11,"의성군"],[11,"영덕군"],[11,"청송군"],[11,"영양군"],[11,"청도군"],[11,"고령군"],[11,"성주군"],[11,"칠곡군"],[11,"봉화군"],[11,"울진군"],[11,"울릉군"],[12,"사천시"],[12,"창원시 의창구"],[12,"창원시 성산구"],[12,"창원시 마산합포구"],[12,"창원시 마산회원구"],[12,"창원시 진해구"],[13,"송파구"],[13,"강동구"],[13,"서초구"],[13,"강남구"],[13,"동작구"],[13,"관악구"],[13,"영등포구"],[13,"금천구"],[13,"강서구"],[13,"구로구"],[13,"마포구"],[13,"양천구"],[13,"서대문구"],[13,"노원구"],[13,"은평구"],[13,"성북구"],[13,"강북구"],[13,"도봉구"],[13,"중랑구"],[13,"광진구"],[13,"동대문구"],[13,"성동구"],[13,"용산구"],[13,"중구"],[13,"종로구"],[12,"진주시"],[12,"통영시"],[12,"김해시"],[12,"함안군"],[12,"밀양시"],[12,"거제시"],[12,"양산시"],[12,"의령군"],[12,"창녕군"],[12,"하동군"],[14,"제주시"],[12,"고성군"],[12,"남해군"],[12,"산청군"],[12,"함양군"],[12,"거창군"],[12,"합천군"],[14,"서귀포시"],[15,"부안군"],[15,"고창군"],[15,"순창군"],[15,"임실군"],[15,"장수군"],[15,"무주군"],[15,"진안군"],[15,"완주군"],[15,"김제시"],[15,"남원시"],[15,"정읍시"],[15,"익산시"],[15,"군산시"],[15,"전주시 덕진구"],[15,"전주시 완산구"],[5,"부천시 소사구"],[5,"부천시 오정구"],[0,"군위군"],[5,"부천시 원미구"],[16,"양양군"],[16,"고성군"],[16,"인제군"],[16,"양구군"],[16,"철원군"],[16,"화천군"],[16,"정선군"],[16,"평창군"],[16,"영월군"],[16,"횡성군"],[16,"홍천군"],[16,"삼척시"],[16,"태백시"],[16,"속초시"],[16,"동해시"],[16,"강릉시"],[16,"원주시"],[16,"춘천시"]],"U":{"원대동":0,"둔곡동":1,"상리동":0,"내당동":0,"지묘동":2,"동광동":3,"보수동":3,"광복동":3,"동대신동":4,"서대신동":4,"부용동":4,"부민동":4,"토성동":4,"아미동":4,"초장동":4,"남부민동":4,"암남동":4,"초량동":5,"좌천동":5,"범일동":5,"남항동":6,"영선동":6,"용수동":2,"신무동":2,"미대동":2,"신선동":6,"동삼동":6,"전포동":7,"범천동":7,"범전동":7,"초읍동":7,"당감동":7,"가야동":7,"개금동":7,"명장동":8,"안락동":8,"칠산동":8,"낙민동":8,"복천동":8,"수안동":8,"대연동":9,"문현동":9,"우암동":9,"감만동":9,"화명동":10,"만덕동":10,"덕천동":10,"석대동":11,"반여동":11,"재송동":11,"우동":11,"도학동":2,"백안동":2,"미곡동":2,"좌동":11,"당리동":12,"하단동":12,"장림동":12,"다대동":12,"감천동":12,"두구동":13,"노포동":13,"오륜동":13,"구서동":13,"장전동":13,"금사동":13,"회동동":13,"대저1동":14,"대저2동":14,"강동동":14,"식만동":14,"죽동동":14,"녹산동":14,"생곡동":14,"구랑동":14,"지사동":14,"미음동":14,"범방동":14,"신호동":14,"눌차동":14,"천성동":14,"대항동":14,"거제동":15,"망미동":16,"수영동":16,"광안동":16,"모라동":17,"괘법동":17,"감전동":17,"주례동":17,"학장동":17,"엄궁동":17,"기장읍":18,"진인동":2,"금탄동":1,"장안읍":18,"정관읍":18,"철마면":18,"금고동":1,"동인동":19,"장관동":19,"사일동":19,"동일동":19,"남일동":19,"동성로":19,"용덕동":19,"상덕동":19,"완전동":19,"수창동":19,"인교동":19,"서야동":19,"서성로":19,"하서동":19,"서문로":19,"포정동":19,"북성로":19,"북내동":19,"달성동":19,"대봉동":19,"관평동":1,"송강동":1,"신암동":2,"효목동":2,"평광동":2,"봉무동":2,"지저동":2,"검사동":2,"방촌동":2,"부동":2,"율암동":2,"상매동":2,"매여동":2,"각산동":2,"신서동":2,"동내동":2,"괴전동":2,"봉덕동":20,"칠성동":21,"고성동":21,"노원동":21,"산격동":21,"복현동":21,"검단동":21,"동변동":21,"서변동":21,"조야동":21,"노곡동":21,"학정동":21,"국우동":21,"관음동":21,"매천동":21,"팔달동":21,"사수동":21,"연경동":21,"만촌동":22,"원촌동":1,"탑립동":1,"파동":22,"범물동":22,"시지동":22,"매호동":22,"성동":22,"사월동":22,"신매동":22,"욱수동":22,"노변동":22,"연호동":22,"고모동":22,"가천동":22,"성당동":23,"두류동":23,"파호동":23,"호림동":23,"이곡동":23,"감삼동":23,"본리동":23,"상인동":23,"진천동":23,"호산동":23,"화원읍":24,"논공읍":24,"다사읍":24,"반석동":1,"문지동":1,"전민동":1,"유가읍":24,"옥포읍":24,"현풍읍":24,"가창면":24,"외삼동":1,"하빈면":24,"구지면":24,"자운동":1,"수남동":1,"관동":25,"신생동":25,"답동":25,"율목동":25,"북성동":25,"선린동":25,"운서동":25,"운북동":25,"을왕동":25,"남북동":25,"덕교동":25,"무의동":25,"화수동":26,"화평동":26,"하기동":1,"추목동":1,"창영동":26,"송림동":26,"숭의동":27,"학익동":27,"주안동":27,"관교동":27,"문학동":27,"옥련동":28,"선학동":28,"동춘동":28,"구월동":29,"간석동":29,"만수동":29,"운연동":29,"수산동":29,"방현동":1,"십정동":30,"청천동":30,"부개동":30,"일신동":30,"효성동":31,"작전동":31,"임학동":31,"용종동":31,"병방동":31,"박촌동":31,"동양동":31,"귤현동":31,"상야동":31,"하야동":31,"노오지동":31,"선주지동":31,"둑실동":31,"다남동":31,"시천동":32,"검암동":32,"경서동":32,"공촌동":32,"원창동":32,"도룡동":1,"왕길동":32,"청라동":32,"강화읍":33,"선원면":33,"불은면":33,"길상면":33,"화도면":33,"양도면":33,"내가면":33,"하점면":33,"양사면":33,"송해면":33,"교동면":33,"서도면":33,"북도면":34,"백령면":34,"대청면":34,"덕적면":34,"영흥면":34,"자월면":34,"연평면":34,"대인동":35,"금남로":35,"충장로":35,"수기동":35,"계림동":35,"서석동":35,"소태동":35,"운림동":35,"선교동":35,"내남동":35,"농성동":36,"광천동":36,"유촌동":36,"덕흥동":36,"쌍촌동":36,"치평동":36,"내방동":36,"세하동":36,"풍암동":36,"벽진동":36,"마륵동":36,"매월동":36,"구동":37,"월산동":37,"백운동":37,"주월동":37,"노대동":37,"진월동":37,"덕남동":37,"임암동":37,"송하동":37,"양림동":37,"방림동":37,"봉선동":37,"구소동":37,"도금동":37,"승촌동":37,"지석동":37,"압촌동":37,"칠석동":37,"양과동":37,"이장동":37,"대지동":37,"원산동":37,"누문동":38,"임동":38,"운암동":38,"풍향동":38,"문흥동":38,"각화동":38,"두암동":38,"오치동":38,"덕의동":38,"청풍동":38,"장등동":38,"일곡동":38,"연제동":38,"지야동":38,"태령동":38,"수곡동":38,"효령동":38,"생용동":38,"월출동":38,"대촌동":38,"도산동":39,"도호동":39,"서봉동":39,"운수동":39,"소촌동":39,"황룡동":39,"박호동":39,"비아동":39,"수완동":39,"산월동":39,"신가동":39,"안청동":39,"진곡동":39,"장덕동":39,"하남동":39,"등임동":39,"고룡동":39,"신룡동":39,"임곡동":39,"사호동":39,"하산동":39,"유계동":39,"본덕동":39,"요기동":39,"송대동":39,"월전동":39,"지죽동":39,"지정동":39,"명화동":39,"지평동":39,"오운동":39,"내산동":39,"대산동":39,"송치동":39,"왕동":39,"북산동":39,"명도동":39,"덕림동":39,"오선동":39,"효동":40,"천동":40,"가오동":40,"판암동":40,"용운동":40,"소제동":40,"홍도동":40,"추동":40,"비룡동":40,"주산동":40,"효평동":40,"세천동":40,"신상동":40,"신하동":40,"사성동":40,"내탑동":40,"주촌동":40,"낭월동":40,"대별동":40,"이사동":40,"장척동":40,"구도동":40,"삼괴동":40,"상소동":40,"중촌동":41,"문창동":41,"대사동":41,"부사동":41,"안영동":41,"무수동":41,"구완동":41,"목달동":41,"정생동":41,"어남동":41,"복수동":42,"변동":42,"도마동":42,"정림동":42,"탄방동":42,"갈마동":42,"가수원동":42,"도안동":42,"관저동":42,"매노동":42,"산직동":42,"우명동":42,"원정동":42,"용촌동":42,"괴곡동":42,"만년동":42,"원내동":1,"학하동":1,"세동":1,"방동":1,"덕명동":1,"원신흥동":1,"복용동":1,"갑동":1,"노은동":1,"지족동":1,"어은동":1,"연축동":43,"법동":43,"비래동":43,"석봉동":43,"문평동":43,"신일동":43,"갈전동":43,"부수동":43,"황호동":43,"상사창동":44,"미호동":43,"신탄진동":43,"복산동":45,"옥교동":45,"우정동":45,"성안동":45,"다운동":45,"반구동":45,"무거동":46,"두왕동":46,"야음동":46,"상개동":46,"성암동":46,"남화동":46,"용잠동":46,"장생포동":46,"매암동":46,"방어동":47,"미포동":47,"주전동":47,"가대동":48,"상안동":48,"시례동":48,"무룡동":48,"구유동":48,"신명동":48,"당사동":48,"산하동":48,"어물동":48,"하사창동":44,"명촌동":48,"진장동":48,"연암동":48,"효문동":48,"화봉동":48,"염포동":48,"온산읍":49,"언양읍":49,"온양읍":49,"범서읍":49,"청량읍":49,"삼남읍":49,"서생면":49,"웅촌면":49,"두동면":49,"두서면":49,"소담동":50,"보람동":50,"가람동":50,"한솔동":50,"나성동":50,"새롬동":50,"다정동":50,"어진동":50,"종촌동":50,"고운동":50,"아름동":50,"도담동":50,"산울동":50,"해밀동":50,"합강동":50,"집현동":50,"춘궁동":44,"망포동":61,"영통동":61,"원천동":61,"이의동":61,"매탄동":61,"교산동":44,"인계동":62,"학암동":44,"화서동":62,"지동":62,"파장동":63,"이목동":63,"율전동":63,"천천동":63,"조원동":63,"연무동":63,"상광교동":63,"하광교동":63,"세류동":64,"고색동":64,"오목천동":64,"서둔동":64,"구운동":64,"매산로":62,"감이동":44,"호매실동":64,"곡반정동":64,"권선동":64,"대황교동":64,"입북동":64,"당수동":64,"팔달로":62,"구천동":62,"남수동":62,"매향동":62,"북수동":62,"매교동":62,"수진동":65,"단대동":65,"양지동":65,"복정동":65,"오야동":65,"상적동":65,"둔전동":65,"금토동":65,"사송동":65,"상대원동":66,"여수동":66,"도촌동":66,"하대원동":66,"분당동":67,"수내동":67,"서현동":67,"이매동":67,"야탑동":67,"판교동":67,"삼평동":67,"백현동":67,"궁내동":67,"동원동":67,"운중동":67,"감북동":44,"감일동":44,"석운동":67,"하산운동":67,"의정부동":68,"호원동":68,"장암동":68,"자일동":68,"금오동":68,"가능동":68,"녹양동":68,"안양동":69,"석수동":69,"박달동":69,"풍산동":44,"미사동":44,"관양동":70,"덕풍동":44,"철산동":71,"하안동":71,"소하동":71,"노온사동":71,"일직동":71,"가학동":71,"배알미동":44,"상산곡동":44,"장당동":72,"모곡동":72,"칠괴동":72,"칠원동":72,"도일동":72,"가재동":72,"이충동":72,"독곡동":72,"평택동":72,"통복동":72,"군문동":72,"비전동":72,"동삭동":72,"지제동":72,"용이동":72,"죽백동":72,"팽성읍":72,"천현동":44,"하산곡동":44,"창우동":44,"안중읍":72,"포승읍":72,"청북읍":72,"진위면":72,"서탄면":72,"오성면":72,"현덕면":72,"초평동":73,"지행동":74,"생연동":74,"걸산동":74,"동두천동":74,"상봉암동":74,"하봉암동":74,"탑동동":74,"상패동":74,"포일동":73,"일동":75,"본오동":75,"팔곡이동":75,"양상동":75,"성포동":75,"월피동":75,"팔곡일동":75,"건건동":75,"사사동":75,"수암동":75,"장상동":75,"장하동":75,"원시동":76,"목내동":76,"초지동":76,"원곡동":76,"선부동":76,"대부동동":76,"대부북동":76,"대부남동":76,"선감동":76,"풍도동":76,"원흥동":77,"도내동":77,"성사동":77,"북한동":77,"지축동":77,"삼송동":77,"벽제동":77,"선유동":77,"고양동":77,"대자동":77,"관산동":77,"내유동":77,"토당동":77,"강매동":77,"행주내동":77,"행주외동":77,"행신동":77,"현천동":77,"덕은동":77,"향동동":77,"식사동":78,"정발산동":78,"장항동":78,"마두동":78,"산황동":78,"사리현동":78,"지영동":78,"설문동":78,"문봉동":78,"성석동":78,"주엽동":79,"탄현동":79,"덕이동":79,"법곳동":79,"문원동":80,"막계동":80,"과천동":80,"주암동":80,"원문동":80,"별양동":80,"갈매동":81,"사노동":81,"인창동":81,"교문동":81,"수택동":81,"아천동":81,"호평동":82,"평내동":82,"일패동":82,"이패동":82,"삼패동":82,"지금동":82,"도농동":82,"별내동":82,"다산동":82,"와부읍":82,"진접읍":82,"화도읍":82,"진건읍":82,"오남읍":82,"퇴계원읍":82,"별내면":82,"조안면":82,"부산동":83,"궐동":83,"은계동":83,"내삼미동":83,"외삼미동":83,"지곶동":83,"서랑동":83,"벌음동":83,"두곡동":83,"누읍동":83,"가수동":83,"갈곶동":83,"대야동":84,"포동":84,"미산동":84,"매화동":84,"도창동":84,"금이동":84,"과림동":84,"능곡동":84,"하상동":84,"물왕동":84,"산현동":84,"조남동":84,"논곡동":84,"목감동":84,"거모동":84,"장곡동":84,"월곶동":84,"정왕동":84,"죽율동":84,"무지내동":84,"산본동":85,"금정동":85,"둔대동":85,"속달동":85,"대야미동":85,"도마교동":85,"고천동":73,"왕곡동":73,"오전동":73,"학의동":73,"내손동":73,"초일동":44,"초이동":44,"김량장동":86,"역북동":86,"삼가동":86,"유방동":86,"고림동":86,"운학동":86,"해곡동":86,"포곡읍":86,"모현읍":86,"이동읍":86,"원삼면":86,"백암면":86,"신갈동":87,"구갈동":87,"상갈동":87,"하갈동":87,"보라동":87,"공세동":87,"고매동":87,"농서동":87,"서천동":87,"영덕동":87,"언남동":87,"마북동":87,"청덕동":87,"동백동":87,"상하동":87,"보정동":87,"풍덕천동":88,"고기동":88,"성복동":88,"상현동":88,"금촌동":89,"아동동":89,"야동동":89,"맥금동":89,"교하동":89,"야당동":89,"다율동":89,"오도동":89,"상지석동":89,"산남동":89,"동패동":89,"문발동":89,"목동동":89,"하지석동":89,"서패동":89,"연다산동":89,"와동동":89,"파주읍":89,"법원읍":89,"조리읍":89,"월롱면":89,"탄현면":89,"광탄면":89,"파평면":89,"장단면":89,"관고동":90,"증일동":90,"진리동":90,"증포동":90,"사음동":90,"고담동":90,"장호원읍":90,"부발읍":90,"신둔면":90,"백사면":90,"호법면":90,"마장면":90,"대월면":90,"모가면":90,"설성면":90,"율면":90,"동본동":91,"인지동":91,"금산동":91,"서인동":91,"금석동":91,"도기동":91,"당왕동":91,"가사동":91,"신건지동":91,"신소현동":91,"신모산동":91,"현수동":91,"발화동":91,"공도읍":91,"보개면":91,"금광면":91,"서운면":91,"미양면":91,"양성면":91,"원곡면":91,"일죽면":91,"삼죽면":91,"고삼면":91,"북변동":92,"걸포동":92,"운양동":92,"감정동":92,"사우동":92,"풍무동":92,"구래동":92,"통진읍":92,"고촌읍":92,"양촌읍":92,"대곶면":92,"월곶면":92,"하성면":92,"여울동":93,"대소읍":94,"경안동":95,"쌍령동":95,"회덕동":95,"탄벌동":95,"목현동":95,"역동":95,"초월읍":95,"곤지암읍":95,"도척면":95,"퇴촌면":95,"남종면":95,"남한산성면":95,"유양동":96,"어둔동":96,"광사동":96,"만송동":96,"삼숭동":96,"고읍동":96,"봉양동":96,"회암동":96,"율정동":96,"회정동":96,"백석읍":96,"은현면":96,"광적면":96,"장흥면":96,"신읍동":97,"어룡동":97,"선단동":97,"설운동":97,"소흘읍":97,"영중면":97,"일동면":97,"영북면":97,"관인면":97,"화현면":97,"단현동":98,"신진동":98,"가업동":98,"연라동":98,"상거동":98,"하거동":98,"삼교동":98,"점봉동":98,"능현동":98,"멱곡동":98,"연양동":98,"매룡동":98,"천송동":98,"오학동":98,"가남읍":98,"점동면":98,"흥천면":98,"금사면":98,"대신면":98,"북내면":98,"강천면":98,"개군면":99,"연천읍":100,"전곡읍":100,"백학면":100,"왕징면":100,"지평면":99,"신서면":100,"중면":100,"장남면":100,"가평읍":101,"설악면":101,"청평면":101,"상면":101,"조종면":101,"양평읍":99,"강상면":99,"강하면":99,"양서면":99,"서종면":99,"단월면":99,"청운면":99,"양동면":99,"남문로":102,"북문로":102,"남주동":102,"영운동":102,"용담동":102,"명암동":102,"용암동":102,"방서동":102,"지북동":102,"운동동":102,"월오동":102,"운천동":103,"가경동":103,"복대동":103,"강서동":103,"석곡동":103,"휴암동":103,"신전동":103,"동막동":103,"수의동":103,"지동동":103,"서촌동":103,"상신동":103,"문암동":103,"송절동":103,"화계동":103,"외북동":103,"향정동":103,"비하동":103,"석소동":103,"정봉동":103,"장연면":104,"성서동":105,"충인동":105,"교현동":105,"호암동":105,"용관동":105,"봉방동":105,"칠금동":105,"목행동":105,"용탄동":105,"종민동":105,"안림동":105,"목벌동":105,"지현동":105,"주덕읍":105,"살미면":105,"수안보면":105,"대소원면":105,"신니면":105,"노은면":105,"앙성면":105,"감물면":104,"중앙탑면":105,"금가면":105,"동량면":105,"산척면":105,"엄정면":105,"소태면":105,"의림동":106,"청전동":106,"모산동":106,"장락동":106,"두학동":106,"고명동":106,"신백동":106,"강제동":106,"왕암동":106,"천남동":106,"대랑동":106,"봉양읍":106,"수산면":106,"한수면":106,"송학면":106,"보은읍":107,"속리산면":107,"마로면":107,"탄부면":107,"삼승면":107,"수한면":107,"회남면":107,"회인면":107,"내북면":107,"옥천읍":108,"동이면":108,"안남면":108,"안내면":108,"청성면":108,"영동읍":109,"황간면":109,"추풍령면":109,"매곡면":109,"상촌면":109,"양강면":109,"용화면":109,"양산면":109,"심천면":109,"증평읍":110,"도안면":110,"진천읍":111,"덕산읍":111,"초평면":111,"문백면":111,"백곡면":111,"이월면":111,"광혜원면":111,"괴산읍":104,"연풍면":104,"칠성면":104,"문광면":104,"청천면":104,"청안면":104,"사리면":104,"소수면":104,"불정면":104,"음성읍":94,"금왕읍":94,"소이면":94,"맹동면":94,"삼성면":94,"생극면":94,"단양읍":112,"매포읍":112,"영춘면":112,"어상천면":112,"영성동":113,"원성동":113,"청수동":113,"삼룡동":113,"청당동":113,"유량동":113,"신방동":113,"신부동":113,"안서동":113,"목천읍":113,"풍세면":113,"광덕면":113,"성남면":113,"수신면":113,"추부면":114,"병천면":113,"와촌동":115,"성정동":115,"성성동":115,"차암동":115,"불당동":115,"업성동":115,"부대동":115,"성환읍":115,"성거읍":115,"직산읍":115,"입장면":115,"반죽동":116,"웅진동":116,"옥룡동":116,"봉정동":116,"주미동":116,"태봉동":116,"소학동":116,"상왕동":116,"무릉동":116,"복수면":114,"금흥동":116,"쌍신동":116,"월미동":116,"검상동":116,"석장리동":116,"송선동":116,"유구읍":116,"이인면":116,"탄천면":116,"계룡면":116,"반포면":116,"의당면":116,"정안면":116,"우성면":116,"신풍면":116,"죽정동":117,"동대동":117,"명천동":117,"궁촌동":117,"내항동":117,"남곡동":117,"요암동":117,"신흑동":117,"웅천읍":117,"주포면":117,"오천면":117,"진산면":114,"청소면":117,"청라면":117,"남포면":117,"성주면":117,"주교면":117,"실옥동":118,"초사동":118,"신인동":118,"법곡동":118,"장존동":118,"좌부동":118,"풍기동":118,"용화동":118,"모종동":118,"권곡동":118,"배미동":118,"득산동":118,"점양동":118,"염치읍":118,"배방읍":118,"송악면":118,"탕정면":118,"음봉면":118,"둔포면":118,"영인면":118,"인주면":118,"선장면":118,"도고면":118,"신창면":118,"온석동":119,"잠홍동":119,"석림동":119,"예천동":119,"양대동":119,"오남동":119,"덕지천동":119,"대산읍":119,"인지면":119,"남이면":114,"팔봉면":119,"성연면":119,"음암면":119,"운산면":119,"해미면":119,"고북면":119,"화지동":120,"부창동":120,"취암동":120,"등화동":120,"덕지동":120,"강산동":120,"관촉동":120,"강경읍":120,"연무읍":120,"성동면":120,"광석면":120,"노성면":120,"상월면":120,"부적면":120,"연산면":120,"벌곡면":120,"홍산면":121,"양촌면":120,"가야곡면":120,"은진면":120,"채운면":120,"두마면":122,"남일면":114,"엄사면":122,"신도안면":122,"채운동":123,"시곡동":123,"대덕동":123,"행정동":123,"사기소동":123,"합덕읍":123,"송악읍":123,"고대면":123,"석문면":123,"대호지면":123,"정미면":123,"면천면":123,"순성면":123,"우강면":123,"금산읍":114,"제원면":114,"부리면":114,"구룡면":121,"내산면":121,"외산면":121,"부여읍":121,"규암면":121,"은산면":121,"충화면":121,"양화면":121,"임천면":121,"장암면":121,"세도면":121,"석성면":121,"초촌면":121,"장항읍":125,"서천읍":125,"마서면":125,"시초면":125,"문산면":125,"판교면":125,"종천면":125,"비인면":125,"청양읍":126,"운곡면":126,"대치면":126,"정산면":126,"목면":126,"청남면":126,"화성면":126,"홍성읍":127,"광천읍":127,"홍북읍":127,"홍동면":127,"장곡면":127,"은하면":127,"결성면":127,"서부면":127,"갈산면":127,"구항면":127,"예산읍":124,"삽교읍":124,"대술면":124,"신양면":124,"광시면":124,"대흥면":124,"응봉면":124,"신암면":124,"오가면":124,"태안읍":128,"안면읍":128,"고남면":128,"근흥면":128,"소원면":128,"원북면":128,"산척동":93,"송동":93,"방교동":93,"정남면":129,"진안동":130,"병점동":130,"반정동":130,"황계동":130,"안녕동":130,"석우동":93,"양감면":131,"배양동":129,"기안동":129,"봉담읍":129,"매송면":129,"유달동":132,"축복동":132,"행복동":132,"호명읍":133,"광동":132,"영해동":132,"상락동":132,"복만동":132,"무안동":132,"측후동":132,"입면":134,"옥과면":134,"고달면":134,"북교동":132,"남교동":132,"만호동":132,"수강동":132,"금화동":132,"온금동":132,"죽교동":132,"용해동":132,"율도동":132,"대양동":132,"옥암동":132,"종화동":136,"공화동":136,"고소동":136,"연등동":136,"광무동":136,"봉강동":136,"국동":136,"여서동":136,"문수동":136,"오림동":136,"미평동":136,"둔덕동":136,"만흥동":136,"덕충동":136,"경호동":136,"학용동":136,"시전동":136,"웅천동":136,"선원동":136,"주삼동":136,"봉계동":136,"해산동":136,"화치동":136,"월하동":136,"평여동":136,"적량동":136,"월내동":136,"묘도동":136,"낙포동":136,"호명동":136,"돌산읍":136,"소라면":136,"율촌면":136,"행동":137,"죽곡면":134,"조곡동":137,"생목동":137,"연향동":137,"풍덕동":137,"인제동":137,"저전동":137,"동외동":137,"교량동":137,"대룡동":137,"홍내동":137,"덕월동":137,"야흥동":137,"인월동":137,"안풍동":137,"대대동":137,"왕지동":137,"조례동":137,"승주읍":137,"해룡면":137,"황전면":137,"월등면":137,"주암면":137,"송광면":137,"낙안면":137,"별량면":137,"상사면":137,"토계동":138,"안창동":138,"삼영동":138,"경현동":138,"금계동":138,"과원동":138,"대호동":138,"청동":138,"영산동":138,"관정동":138,"부덕동":138,"이창동":138,"대기동":138,"운곡동":138,"동수동":138,"오량동":138,"진포동":138,"빛가람동":138,"남평읍":138,"세지면":138,"왕곡면":138,"반남면":138,"공산면":138,"다시면":138,"문평면":138,"노안면":138,"산포면":138,"다도면":138,"목사동면":134,"봉황면":138,"황길동":139,"도이동":139,"중군동":139,"광영동":139,"태인동":139,"광양읍":139,"봉강면":139,"옥룡면":139,"옥곡면":139,"진상면":139,"진월면":139,"다압면":139,"담양읍":140,"고서면":140,"가사문학면":140,"창평면":140,"무정면":140,"용면":140,"석곡면":134,"월산면":140,"수북면":140,"대전면":140,"곡성읍":134,"오곡면":134,"겸면":134,"구례읍":141,"문척면":141,"간전면":141,"토지면":141,"광의면":141,"용방면":141,"고흥읍":142,"도양읍":142,"도덕면":142,"도화면":142,"포두면":142,"봉래면":142,"점암면":142,"과역면":142,"대서면":142,"두원면":142,"생일면":143,"영남면":142,"동일면":142,"보성읍":144,"벌교읍":144,"노동면":144,"미력면":144,"겸백면":144,"율어면":144,"복내면":144,"문덕면":144,"조성면":144,"득량면":144,"회천면":144,"웅치면":144,"화순읍":135,"한천면":135,"이양면":135,"능주면":135,"도곡면":135,"백아면":135,"동복면":135,"사평면":135,"장흥읍":145,"관산읍":145,"대덕읍":145,"안양면":145,"장동면":145,"유치면":145,"부산면":145,"회진면":145,"강진읍":146,"군동면":146,"칠량면":146,"대구면":146,"신전면":146,"성전면":146,"작천면":146,"병영면":146,"옴천면":146,"마량면":146,"해남읍":147,"현산면":147,"송지면":147,"계곡면":147,"산이면":147,"문내면":147,"화원면":147,"영암읍":148,"삼호읍":148,"덕진면":148,"금정면":148,"시종면":148,"도포면":148,"서호면":148,"미암면":148,"무안읍":149,"일로읍":149,"삼향읍":149,"보길면":143,"몽탄면":149,"청계면":149,"현경면":149,"망운면":149,"해제면":149,"운남면":149,"금당면":143,"소안면":143,"함평읍":150,"손불면":150,"학교면":150,"엄다면":150,"나산면":150,"해보면":150,"월야면":150,"영광읍":151,"백수읍":151,"홍농읍":151,"대마면":151,"묘량면":151,"불갑면":151,"염산면":151,"법성면":151,"낙월면":151,"장성읍":152,"진원면":152,"연일읍":153,"동화면":152,"삼서면":152,"황룡면":152,"서삼면":152,"북이면":152,"북하면":152,"완도읍":143,"금일읍":143,"노화읍":143,"군외면":143,"신지면":143,"구룡포읍":153,"고금면":143,"약산면":143,"진도읍":154,"고군면":154,"의신면":154,"임회면":154,"지산면":154,"조도면":154,"지도읍":155,"압해읍":155,"증도면":155,"임자면":155,"자은면":155,"비금면":155,"도초면":155,"흑산면":155,"하의면":155,"신의면":155,"장산면":155,"안좌면":155,"팔금면":155,"암태면":155,"대잠동":153,"자인면":156,"장천면":157,"대도동":153,"해도동":153,"청림동":153,"일월동":153,"괴동동":153,"동촌동":153,"장흥동":153,"인덕동":153,"오천읍":153,"대송면":153,"장기면":153,"호미곶면":153,"상원동":158,"덕수동":158,"동빈":158,"항구동":158,"득량동":158,"학잠동":158,"죽도동":158,"용흥동":158,"우현동":158,"두호동":158,"환호동":158,"여남동":158,"흥해읍":158,"송라면":158,"기계면":158,"죽장면":158,"기북면":158,"황오동":159,"노동동":159,"노서동":159,"성건동":159,"황남동":159,"인왕동":159,"서악동":159,"효현동":159,"동방동":159,"도지동":159,"배반동":159,"구황동":159,"시동":159,"시래동":159,"구정동":159,"진현동":159,"천군동":159,"덕동":159,"암곡동":159,"황용동":159,"북군동":159,"손곡동":159,"배동":159,"석장동":159,"감포읍":159,"안강읍":159,"건천읍":159,"외동읍":159,"양남면":159,"해평면":157,"내남면":159,"현곡면":159,"감호동":160,"모암동":160,"신음동":160,"문당동":160,"다수동":160,"백옥동":160,"지좌동":160,"대광동":160,"응명동":160,"양천동":160,"아포읍":160,"농소면":160,"개령면":160,"감문면":160,"어모면":160,"대항면":160,"조마면":160,"구성면":160,"지례면":160,"부항면":160,"증산면":160,"북문동":161,"율세동":161,"신세동":161,"법흥동":161,"용상동":161,"운흥동":161,"천리동":161,"대석동":161,"옥야동":161,"당북동":161,"화성동":161,"목성동":161,"법상동":161,"안기동":161,"운안동":161,"상아동":161,"안막동":161,"노하동":161,"석동동":161,"수상동":161,"풍산읍":161,"와룡면":161,"북후면":161,"서후면":161,"풍천면":161,"일직면":161,"도개면":157,"남후면":161,"남선면":161,"임하면":161,"길안면":161,"임동면":161,"예안면":161,"녹전면":161,"도량동":157,"선기동":157,"수점동":157,"남통동":157,"형곡동":157,"공단동":157,"광평동":157,"상모동":157,"임은동":157,"오태동":157,"황상동":157,"진평동":157,"시미동":157,"임수동":157,"양호동":157,"거의동":157,"금전동":157,"선산읍":157,"고아읍":157,"산동읍":157,"무을면":157,"옥성면":157,"상망동":162,"하망동":162,"휴천동":162,"가흥동":162,"창진동":162,"상줄동":162,"조와동":162,"조암동":162,"적서동":162,"아지동":162,"풍기읍":162,"이산면":162,"평은면":162,"문수면":162,"장수면":162,"안정면":162,"봉현면":162,"순흥면":162,"단산면":162,"조교동":163,"망정동":163,"야사동":163,"문내동":163,"문외동":163,"창구동":163,"과전동":163,"화룡동":163,"금노동":163,"완산동":163,"작산동":163,"봉동":163,"채신동":163,"괴연동":163,"녹전동":163,"오미동":163,"오수동":163,"쌍계동":163,"언하동":163,"금호읍":163,"청통면":163,"신녕면":163,"자양면":163,"임고면":163,"고경면":163,"북안면":163,"대창면":163,"성하동":164,"인봉동":164,"냉림동":164,"무양동":164,"지천동":164,"오대동":164,"흥각동":164,"거동동":164,"화개동":164,"외답동":164,"헌신동":164,"병성동":164,"낙상동":164,"중덕동":164,"초산동":164,"만산동":164,"연원동":164,"남장동":164,"남적동":164,"함창읍":164,"중동면":164,"사벌국면":164,"낙동면":164,"청리면":164,"공성면":164,"외남면":164,"내서면":164,"모동면":164,"모서면":164,"화동면":164,"화서면":164,"은척면":164,"공검면":164,"이안면":164,"영신동":165,"흥덕동":165,"불정동":165,"모전동":165,"윤직동":165,"문경읍":165,"가은읍":165,"영순면":165,"산양면":165,"호계면":165,"동로면":165,"마성면":165,"농암면":165,"삼남동":156,"삼북동":156,"상방동":156,"옥곡동":156,"정평동":156,"계양동":156,"중방동":156,"조영동":156,"삼풍동":156,"갑제동":156,"하양읍":156,"진량읍":156,"압량읍":156,"와촌면":156,"용성면":156,"남천면":156,"의성읍":166,"단촌면":166,"점곡면":166,"춘산면":166,"가음면":166,"봉양면":166,"비안면":166,"구천면":166,"단밀면":166,"단북면":166,"안계면":166,"다인면":166,"안평면":166,"안사면":166,"지품면":167,"축산면":167,"청송읍":168,"주왕산면":168,"현동면":168,"현서면":168,"파천면":168,"진보면":168,"영양읍":169,"청기면":169,"일월면":169,"수비면":169,"석보면":169,"영덕읍":167,"강구면":167,"남정면":167,"달산면":167,"영해면":167,"운문면":170,"화양읍":170,"청도읍":170,"용궁면":133,"각남면":170,"풍각면":170,"각북면":170,"매전면":170,"운수면":171,"다산면":171,"개진면":171,"우곡면":171,"쌍림면":171,"성주읍":172,"선남면":172,"용암면":172,"수륜면":172,"가천면":172,"벽진면":172,"초전면":172,"월항면":172,"왜관읍":173,"유천면":133,"북삼읍":173,"석적읍":173,"지천면":173,"동명면":173,"약목면":173,"예천읍":133,"보문면":133,"개포면":133,"지보면":133,"효자면":133,"은풍면":133,"봉화읍":174,"물야면":174,"봉성면":174,"법전면":174,"소천면":174,"재산면":174,"명호면":174,"상운면":174,"석포면":174,"울진읍":175,"평해읍":175,"기성면":175,"온정면":175,"죽변면":175,"후포면":175,"금강송면":175,"매화면":175,"울릉읍":176,"늑도동":177,"마도동":177,"실안동":177,"소답동":178,"도계동":178,"동정동":178,"소계동":178,"지귀동":178,"반계동":178,"사화동":178,"차용동":178,"내리동":178,"명서동":178,"사림동":178,"팔용동":178,"동읍":178,"토월동":179,"사파정동":179,"가음정동":179,"삼정자동":179,"천선동":179,"불모산동":179,"안민동":179,"남지동":179,"상복동":179,"완암동":179,"월림동":179,"적현동":179,"양곡동":179,"귀산동":179,"귀현동":179,"반지동":179,"반림동":179,"성주동":179,"웅남동":179,"사파동":179,"가음동":179,"가포동":180,"교방동":180,"교원동":180,"대내동":180,"대외동":180,"덕동동":180,"두월동":180,"산호동":180,"성호동":180,"완월동":180,"월영동":180,"월포동":180,"예곡동":180,"오동동":180,"사등동":177,"유록동":180,"자산동":180,"장군동":180,"중성동":180,"추산동":180,"화영동":180,"해운동":180,"구산면":180,"진북면":180,"진전면":180,"두척동":181,"봉암동":181,"석전동":181,"합성동":181,"회성동":181,"회원동":181,"내서읍":181,"도만동":182,"비봉동":182,"무송동":182,"대영동":182,"앵곡동":182,"제황산동":182,"속천동":182,"대죽동":182,"안곡동":182,"광화동":182,"통신동":182,"부흥동":182,"중평동":182,"화천동":182,"여좌동":182,"태백동":182,"경화동":182,"석동":182,"자은동":182,"풍호동":182,"서중동":182,"제덕동":182,"수도동":182,"연도동":182,"죽곡동":182,"원포동":182,"두동":182,"청안동":182,"안골동":182,"용원동":182,"능성동":2,"사복동":2,"숙천동":2,"잠실동":183,"풍납동":183,"송파동":183,"석촌동":183,"삼전동":183,"가락동":183,"방이동":183,"거여동":183,"명일동":184,"상일동":184,"길동":184,"둔촌동":184,"암사동":184,"천호동":184,"강일동":184,"양재동":185,"우면동":185,"원지동":185,"잠원동":185,"반포동":185,"서초동":185,"염곡동":185,"역삼동":186,"개포동":186,"청담동":186,"대치동":186,"압구정동":186,"세곡동":186,"자곡동":186,"일원동":186,"수서동":186,"도곡동":186,"노량진동":187,"상도1동":187,"동작동":187,"사당동":187,"신대방동":187,"봉천동":188,"신림동":188,"남현동":188,"방배동":185,"영등포동":189,"여의도동":189,"당산동":189,"문래동":189,"양평동":189,"양화동":189,"가산동":190,"독산동":190,"염창동":191,"등촌동":191,"화곡동":191,"마곡동":191,"내발산동":191,"외발산동":191,"공항동":191,"방화동":191,"개화동":191,"과해동":191,"오쇠동":191,"신도림동":192,"구로동":192,"가리봉동":192,"고척동":192,"개봉동":192,"온수동":192,"천왕동":192,"아현동":193,"공덕동":193,"신공덕동":193,"토정동":193,"마포동":193,"염리동":193,"노고산동":193,"현석동":193,"구수동":193,"상수동":193,"당인동":193,"망원동":193,"연남동":193,"합동":195,"미근동":195,"냉천동":195,"천연동":195,"현저동":195,"북아현동":195,"봉원동":195,"창천동":195,"홍은동":195,"북가좌동":195,"남가좌동":195,"공릉동":196,"하계동":196,"상계동":196,"중계동":196,"수색동":197,"녹번동":197,"불광동":197,"대조동":197,"응암동":197,"역촌동":197,"진관동":197,"정릉동":198,"길음동":198,"종암동":198,"하월곡동":198,"상월곡동":198,"장위동":198,"석관동":198,"미아동":199,"번동":199,"수유동":199,"우이동":199,"쌍문동":200,"방학동":200,"도봉동":200,"면목동":201,"중화동":201,"묵동":201,"망우동":201,"신내동":201,"돈암동":198,"동소문동":198,"삼선동":198,"안암동":198,"광장동":202,"화양동":202,"신설동":203,"제기동":203,"전농동":203,"답십리동":203,"청량리동":203,"회기동":203,"휘경동":203,"이문동":203,"상왕십리동":204,"하왕십리동":204,"홍익동":204,"도선동":204,"마장동":204,"사근동":204,"행당동":204,"응봉동":204,"옥수동":204,"성수동":204,"용답동":204,"중곡동":202,"구의동":202,"한강로":205,"이촌동":205,"이태원동":205,"한남동":205,"동빙고동":205,"서빙고동":205,"주성동":205,"예장동":206,"장충동":206,"광희동":206,"쌍림동":206,"을지로":206,"오장동":206,"입정동":206,"산림동":206,"충무로":206,"초동":206,"흥인동":206,"무학동":206,"황학동":206,"서소문동":206,"순화동":206,"의주로":206,"중림동":206,"만리동":206,"후암동":205,"갈월동":205,"남영동":205,"동자동":205,"서계동":205,"청파동":205,"원효로":205,"산천동":205,"청암동":205,"효창동":205,"문배동":205,"신계동":205,"명륜":207,"창신동":207,"교남동":207,"홍파동":207,"교북동":207,"행촌동":207,"구기동":207,"평창동":207,"홍지동":207,"무악동":207,"무교동":206,"다동":206,"남대문로":206,"장교동":206,"수표동":206,"소공동":206,"북창동":206,"예관동":206,"묵정동":206,"필동":206,"남학동":206,"주자동":206,"청운동":207,"궁정동":207,"통의동":207,"적선동":207,"통인동":207,"누상동":207,"누하동":207,"옥인동":207,"체부동":207,"필운동":207,"내자동":207,"도렴동":207,"당주동":207,"내수동":207,"신문로":207,"청진동":207,"서린동":207,"관훈동":207,"견지동":207,"권농동":207,"운니동":207,"경운동":207,"관철동":207,"팔판동":207,"삼청동":207,"안국동":207,"소격동":207,"화동":207,"사간동":207,"가회동":207,"재동":207,"원서동":207,"훈정동":207,"묘동":207,"봉익동":207,"돈의동":207,"관수동":207,"예지동":207,"원남동":207,"효제동":207,"연건동":207,"충신동":207,"동숭동":207,"혜화동":207,"궁지동":177,"이금동":177,"이홀동":177,"좌룡동":177,"벌리동":177,"선구동":177,"동금동":177,"서금동":177,"망경동":208,"주약동":208,"강남동":208,"칠암동":208,"본성동":208,"중안동":208,"옥봉동":208,"하대동":208,"초전동":208,"하촌동":208,"평거동":208,"판문동":208,"호탄동":208,"내동면":208,"정촌면":208,"금곡면":208,"진성면":208,"일반성면":208,"이반성면":208,"사봉면":208,"지수면":208,"대곡면":208,"집현면":208,"미천면":208,"명석면":208,"대평면":208,"수곡면":208,"명정동":209,"항남동":209,"정량동":209,"북신동":209,"무전동":209,"평림동":209,"미수동":209,"봉평동":209,"산양읍":209,"용남면":209,"광도면":209,"욕지면":209,"사량면":209,"신벽동":177,"노룡동":177,"송포동":177,"사천읍":177,"정동면":177,"사남면":177,"용현면":177,"축동면":177,"곤양면":177,"곤명면":177,"서포면":177,"삼계동":210,"흥동":210,"풍유동":210,"명법동":210,"화목동":210,"강동":210,"어방동":210,"삼방동":210,"안동":210,"지내동":210,"불암동":210,"유하동":210,"내덕동":210,"무계동":210,"신문동":210,"관동동":210,"장유동":210,"응달동":210,"수가동":210,"진영읍":210,"여항면":211,"주촌면":210,"진례면":210,"한림면":210,"생림면":210,"내일동":212,"내이동":212,"용평동":212,"활성동":212,"삼랑진읍":212,"하남읍":212,"부북면":212,"산인면":211,"단장면":212,"초동면":212,"무안면":212,"청도면":212,"능포동":213,"장승포동":213,"두모동":213,"아주동":213,"옥포동":213,"장평동":213,"문동동":213,"수월동":213,"일운면":213,"동부면":213,"남부면":213,"거제면":213,"둔덕면":213,"사등면":213,"연초면":213,"하청면":213,"장목면":213,"다방동":214,"중부동":214,"어곡동":214,"삼호동":214,"주남동":214,"소주동":214,"주진동":214,"칠북면":211,"물금읍":214,"하북면":214,"의령읍":215,"가례면":215,"칠곡면":215,"대의면":215,"용덕면":215,"정곡면":215,"낙서면":215,"부림면":215,"봉수면":215,"궁류면":215,"유곡면":215,"가야읍":211,"칠원읍":211,"함안면":211,"법수면":211,"칠서면":211,"창녕읍":216,"남지읍":216,"고암면":216,"대합면":216,"이방면":216,"유어면":216,"대지면":216,"계성면":216,"영산면":216,"장마면":216,"도천면":216,"길곡면":216,"부곡면":216,"옥종면":217,"청암면":217,"북천면":217,"도평동":218,"영평동":218,"연동":218,"고성읍":219,"하일면":219,"오등동":218,"하이면":219,"상리면":219,"영현면":219,"영오면":219,"개천면":219,"구만면":219,"회화면":219,"마암면":219,"도련이동":218,"회천동":218,"거류면":219,"도련일동":218,"도두일동":218,"도두이동":218,"남해읍":220,"상주면":220,"미조면":220,"이호일동":218,"이호이동":218,"고현면":220,"창선면":220,"하동읍":217,"화개면":217,"악양면":217,"노형동":218,"외도일동":218,"외도이동":218,"적량면":217,"횡천면":217,"고전면":217,"진교면":217,"양보면":217,"오라이동":218,"오라삼동":218,"산청읍":221,"차황면":221,"오부면":221,"아라이동":218,"오라일동":218,"생초면":221,"금서면":221,"삼장면":221,"시천면":221,"신안면":221,"삼양삼동":218,"봉개동":218,"아라일동":218,"생비량면":221,"신등면":221,"함양읍":222,"마천면":222,"휴천면":222,"삼양일동":218,"삼양이동":218,"유림면":222,"안의면":222,"서하면":222,"서상면":222,"백전면":222,"용담삼동":218,"화북일동":218,"화북이동":218,"거창읍":223,"주상면":223,"웅양면":223,"고제면":223,"북상면":223,"위천면":223,"마리면":223,"용담일동":218,"용담이동":218,"남상면":223,"남하면":223,"신원면":223,"가조면":223,"가북면":223,"합천읍":224,"삼도일동":218,"삼도이동":218,"건입동":218,"묘산면":224,"가야면":224,"야로면":224,"율곡면":224,"이도일동":218,"이도이동":218,"초계면":224,"쌍책면":224,"청덕면":224,"적중면":224,"대양면":224,"일도일동":218,"일도이동":218,"쌍백면":224,"삼가면":224,"가회면":224,"대병면":224,"용주면":224,"남사읍":86,"내도동":218,"한림읍":218,"애월읍":218,"구좌읍":218,"조천읍":218,"한경면":218,"추자면":218,"우도면":218,"서귀동":225,"법환동":225,"호근동":225,"동홍동":225,"서홍동":225,"상효동":225,"하효동":225,"신효동":225,"보목동":225,"중문동":225,"회수동":225,"강정동":225,"도순동":225,"하원동":225,"색달동":225,"상예동":225,"하예동":225,"영남동":225,"대정읍":225,"남원읍":225,"성산읍":225,"표선면":225,"문무대왕면":159,"배곧동":84,"용지동":179,"대원동":179,"두대동":179,"삼동동":179,"세종대왕면":98,"일광읍":18,"세종동":50,"누리동":50,"한별동":50,"다솜동":50,"금수강산면":172,"양지읍":86,"새솔동":131,"우정읍":131,"향남읍":131,"남양읍":131,"하서면":226,"줄포면":226,"위도면":226,"동진면":226,"행안면":226,"계화면":226,"보안면":226,"변산면":226,"성내면":227,"부안면":227,"부안읍":226,"심원면":227,"흥덕면":227,"무장면":227,"공음면":227,"상하면":227,"해리면":227,"성송면":227,"고창읍":227,"고수면":227,"아산면":227,"복흥면":228,"유등면":228,"구림면":228,"금과면":228,"팔덕면":228,"쌍치면":228,"인계면":228,"동계면":228,"풍산면":228,"강진면":229,"덕치면":229,"지사면":229,"순창읍":228,"오수면":229,"신덕면":229,"관촌면":229,"운암면":229,"계남면":230,"계북면":230,"임실읍":229,"청웅면":229,"산서면":230,"번암면":230,"장계면":230,"천천면":230,"적상면":231,"안성면":231,"장수읍":230,"마령면":232,"부귀면":232,"정천면":232,"무주읍":231,"무풍면":231,"용담면":232,"안천면":232,"동향면":232,"상전면":232,"운주면":233,"동상면":233,"경천면":233,"진안읍":232,"소양면":233,"구이면":233,"고산면":233,"광활면":234,"삼례읍":233,"봉동읍":233,"용진읍":233,"상관면":233,"금구면":234,"봉남면":234,"부량면":234,"공덕면":234,"성덕면":234,"진봉면":234,"만경읍":234,"용지면":234,"백구면":234,"인월면":235,"요촌동":234,"순동":234,"백학동":234,"서암동":234,"갈공동":234,"흥사동":234,"황산동":234,"난봉동":234,"복죽동":234,"장화동":234,"월봉동":234,"연정동":234,"명덕동":234,"제월동":234,"도장동":234,"양전동":234,"보절면":235,"이백면":235,"아영면":235,"금지면":235,"사매면":235,"덕과면":235,"수지면":235,"송동면":235,"주생면":235,"동충동":235,"하정동":235,"죽항동":235,"쌍교동":235,"천거동":235,"조산동":235,"왕정동":235,"향교동":235,"광치동":235,"내척동":235,"도통동":235,"월락동":235,"고죽동":235,"식정동":235,"갈치동":235,"어현동":235,"운봉읍":235,"옹동면":236,"칠보면":236,"덕천면":236,"이평면":236,"정우면":236,"태인면":236,"소성면":236,"고부면":236,"영원면":236,"용동면":237,"장명동":236,"시기동":236,"농소동":236,"하모동":236,"과교동":236,"진산동":236,"금붕동":236,"교암동":236,"내장동":236,"영파동":236,"하북동":236,"흑암동":236,"망제동":236,"신태인읍":236,"여산면":237,"왕궁면":237,"춘포면":237,"함라면":237,"웅포면":237,"성당면":237,"용안면":237,"낭산면":237,"망성면":237,"석탄동":237,"팔봉동":237,"덕기동":237,"석왕동":237,"은기동":237,"정족동":237,"임상동":237,"부송동":237,"용제동":237,"석암동":237,"함열읍":237,"황등면":237,"옥도면":238,"옥서면":238,"창인동":237,"주현동":237,"인화동":237,"남중동":237,"모현동":237,"목천동":237,"현영동":237,"영등동":237,"어양동":237,"임피면":238,"서수면":238,"대야면":238,"개정면":238,"나포면":238,"경장동":238,"경암동":238,"내흥동":238,"개정동":238,"미장동":238,"나운동":238,"미룡동":238,"소룡동":238,"오식도동":238,"비응도동":238,"개사동":238,"내초동":238,"옥구읍":238,"회현면":238,"성덕동":239,"고랑동":239,"여의동":239,"만성동":239,"팔복동":239,"도도동":239,"강흥동":239,"해망동":238,"월명동":238,"송풍동":238,"삼학동":238,"선양동":238,"둔율동":238,"명산동":238,"송창동":238,"개복동":238,"장미동":238,"미원동":238,"동흥남동":238,"서흥남동":238,"조촌동":238,"중인동":240,"용복동":240,"색장동":240,"상림동":240,"서노송동":240,"진북동":239,"인후동":239,"금상동":239,"우아동":239,"호성동":239,"전미동":239,"여월동":242,"작동":242,"원종동":242,"고강동":242,"경원동":240,"풍남동":240,"중노송동":240,"남노송동":240,"동완산동":240,"서완산동":240,"동서학동":240,"서서학동":240,"중화산동":240,"서신동":240,"석구동":240,"우보면":243,"의흥면":243,"산성면":243,"삼국유사면":243,"원미동":244,"춘의동":244,"도당동":244,"약대동":244,"역곡동":244,"소사본동":241,"심곡본동":241,"범박동":241,"괴안동":241,"강현면":245,"소보면":243,"효령면":243,"부계면":243,"손양면":245,"현북면":245,"현남면":245,"군위읍":243,"양양읍":245,"죽왕면":246,"토성면":246,"간성읍":246,"거진읍":246,"현내면":246,"기린면":247,"서화면":247,"방산면":248,"해안면":248,"인제읍":247,"양구읍":248,"국토정중앙면":248,"임남면":249,"화천읍":250,"간동면":250,"하남면":250,"사내면":250,"동송읍":249,"근북면":249,"근동면":249,"여량면":251,"철원읍":249,"김화읍":249,"갈말읍":249,"정선읍":251,"고한읍":251,"사북읍":251,"신동읍":251,"임계면":251,"화암면":251,"용평면":252,"진부면":252,"대관령면":252,"평창읍":252,"미탄면":252,"방림면":252,"대화면":252,"봉평면":252,"한반도면":253,"무릉도원면":253,"영월읍":253,"상동읍":253,"산솔면":253,"김삿갓면":253,"청일면":254,"공근면":254,"서원면":254,"강림면":254,"우천면":254,"안흥면":254,"둔내면":254,"갑천면":254,"내면":255,"횡성읍":254,"북방면":255,"화촌면":255,"두촌면":255,"서석면":255,"영귀미면":255,"미로면":256,"신기면":256,"홍천읍":255,"하장면":256,"노곡면":256,"적노동":256,"조비동":256,"근산동":256,"도계읍":256,"원덕읍":256,"근덕면":256,"동점동":257,"소도동":257,"혈동":257,"적각동":257,"창죽동":257,"통동":257,"백산동":257,"상사미동":257,"하사미동":257,"조탄동":257,"영랑동":258,"노학동":258,"도문동":258,"설악동":258,"읍상동":256,"읍중동":256,"당저동":256,"갈천동":256,"마달동":256,"자원동":256,"평전동":256,"등봉동":256,"도경동":256,"오사동":256,"건지동":256,"오분동":256,"발한동":259,"북평동":259,"추암동":259,"구호동":259,"단봉동":259,"지가동":259,"이도동":259,"귀운동":259,"대구동":259,"호현동":259,"묵호진동":259,"삼화동":259,"이기동":259,"이로동":259,"어달동":259,"대진동":259,"망상동":259,"초구동":259,"괴란동":259,"만우동":259,"비천동":259,"달방동":259,"황지동":257,"철암동":257,"문곡동":257,"옥계면":260,"사천면":260,"연곡면":260,"평릉동":259,"지흥동":259,"효가동":259,"동회동":259,"나안동":259,"쇄운동":259,"운산동":260,"주문진읍":260,"왕산면":260,"구정면":260,"판부면":261,"명주동":260,"포남동":260,"초당동":260,"강문동":260,"견소동":260,"회산동":260,"박월동":260,"담산동":260,"월호평동":260,"신석동":260,"입암동":260,"청량동":260,"병산동":260,"남항진동":260,"지변동":260,"죽헌동":260,"난곡동":260,"소초면":261,"호저면":261,"부론면":261,"귀래면":261,"흥업면":261,"평원동":261,"단구동":261,"단계동":261,"태장동":261,"행구동":261,"무실동":261,"관설동":261,"문막읍":261,"신동면":262,"사북면":262,"북산면":262,"동내면":262,"운교동":262,"소양로":262,"사농동":262,"후평동":262,"온의동":262,"퇴계동":262,"석사동":262,"칠전동":262,"송암동":262,"중도동":262,"신북읍":262,"동산면":262,"봉의동":262,"요선동":262,"능평동":95,"문형동":95,"추자동":95,"양벌동":95,"마도면":131,"서신면":131,"팔탄면":131}};
+var RK={},RU={},RC={};
+(function(){
+  function put(k,v,M){if(k.length<2)return;M=M||RK;var a=M[k]||(M[k]=[]);if(a.indexOf(v)<0)a.push(v)}
+  RG.G.forEach(function(g,i){g[1].split(" ").forEach(function(w){put(w,i);var st=w.replace(/(특별자치시|시|군|구)$/,"");if(st!==w)put(st,i)})});
+  Object.keys(RG.U).forEach(function(n){var i=RG.U[n];put(n,i,RU);var st=n.replace(/(읍|면|동)$/,"");if(st!==n)put(st,i,RU)});
+})();
+function regionText(loc){
+  loc=loc||"";if(RC[loc]!==undefined)return RC[loc];
+  var out={};
+  loc.split(/[\s,()\/·\-]+/).forEach(function(t){
+    for(var k=Math.min(t.length,7);k>=2;k--){
+      var key=t.slice(0,k),gs=null,m=[RK,RU];
+      for(var j=0;j<2&&!gs;j++){var c=m[j][key];if(c){var sx=[];c.forEach(function(g){var x=RG.G[g][0];if(sx.indexOf(x)<0)sx.push(x)});if(sx.length===1)gs=c}}
+      if(!gs)continue;
+      var sd=[];gs.forEach(function(g){var x=RG.G[g][0];if(sd.indexOf(x)<0)sd.push(x)});
+      if(sd.length!==1)continue;
+      out[RG.S[sd[0]]]=1;gs.forEach(function(g){out[RG.G[g][1]]=1});break;
+    }
+  });
+  return RC[loc]=Object.keys(out).join(" ");
+}
+function hay(p){return [p.name,p.menu,p.loc,p.memo,regionText(p.loc)].join(" ").toLowerCase()}
 function renderChips(){
   var box=$("chips");box.textContent="";
   ["전체"].concat(CATS).forEach(function(c){
@@ -99,144 +131,98 @@ function renderChips(){
     b.onclick=function(){cat=c;renderChips();renderList()};box.appendChild(b);
   });
 }
-
 function renderList(){
   var q=$("q").value.trim().toLowerCase(),box=$("list");box.textContent="";
+  $("sub").textContent=items.length?"함께 모은 맛집 "+items.length+"곳":"맛집을 등록하고 함께 나눠요";
   var rows=items.filter(function(p){
-    var itemCat = p.category || p.cat || "기타";
-    if(cat!=="전체"&&itemCat!==cat)return false;
-    return !q||[p.name,p.menu,p.address||p.loc,p.memo].join(" ").toLowerCase().indexOf(q)>-1;
-  });
-
-  if(!rows.length){
-    box.appendChild(el("div","empty",items.length?"검색 결과가 없어요":"아직 등록된 맛집이 없어요.\n아래 버튼으로 첫 맛집을 등록해보세요!"));
-    return;
-  }
-
+    if(cat!=="전체"&&p.cat!==cat)return false;
+    if(!q)return true;var h=hay(p);return q.split(/\s+/).every(function(t){return h.indexOf(t)>-1});
+  }).sort(function(a,b){return (b.at||0)-(a.at||0)});
+  if(!rows.length){box.appendChild(el("div","empty",items.length?"검색 결과가 없어요":"아직 등록된 맛집이 없어요.\n아래 버튼으로 첫 맛집을 등록해보세요!"));return}
   rows.forEach(function(p){
     var c=el("div","card"),t=el("div","top"),l=el("div");
+    if(p.photo&&/^(\/_blob\/|https:\/\/|data:image\/)/.test(p.photo)){var im=el("img","ph cp");im.src=p.photo;im.alt=p.menu||p.name;im.loading="lazy";c.appendChild(im)}
     l.appendChild(el("p","name",p.name));
-    var m=el("div","meta");m.appendChild(el("span","tag",p.category||p.cat||"기타"));
-    var locText = p.address || p.loc;
-    if(locText)m.appendChild(document.createTextNode("📍 "+locText));
+    var m=el("div","meta");m.appendChild(el("span","tag",p.cat||"기타"));
+    if(p.loc)m.appendChild(document.createTextNode(p.loc));
     l.appendChild(m);t.appendChild(l);t.appendChild(el("div","stars",stars(p.rating||0)));c.appendChild(t);
-    if(p.menu)c.appendChild(el("div","meta","🍽 "+p.menu));
+    if(p.menu)c.appendChild(el("div","meta","대표 메뉴 · "+p.menu));
     if(p.memo)c.appendChild(el("p","memo",p.memo));
-    
-    var f=el("div","foot");
-    var dateStr = p.created_at ? new Date(p.created_at).toLocaleDateString("ko-KR") : new Date().toLocaleDateString("ko-KR");
-    f.appendChild(el("span","meta",dateStr));
-    
-    var btnGroup = el("div");
-    btnGroup.style.display = "flex";
-    btnGroup.style.gap = "6px";
-
-    var e=el("button","ghost","수정");e.type="button";
-    e.onclick=function(){openForm(p)};
-    btnGroup.appendChild(e);
-
-    var d=el("button","ghost","삭제"),armed=false;d.type="button";
-    d.onclick=async function(){
-      if(!armed){armed=true;d.textContent="정말 삭제?";setTimeout(function(){armed=false;d.textContent="삭제"},3000);return}
-      await remove(p.id);
-    };
-    btnGroup.appendChild(d);
-    f.appendChild(btnGroup);c.appendChild(f);box.appendChild(c);
+    var f=el("div","foot");f.appendChild(el("span","meta",new Date(p.at||Date.now()).toLocaleDateString("ko-KR")));
+    if(sb&&uid&&p.user_id===uid){var ed=el("button","ghost","수정");ed.type="button";ed.onclick=function(){openEdit(p)};f.appendChild(ed)}
+    c.appendChild(f);box.appendChild(c);
   });
 }
-
-async function loadData() {
-  const { data, error } = await db
-    .from('restaurants')
-    .select('*')
-    .order('created_at', { ascending: false });
-
-  if (error) {
-    $("note").textContent = "데이터 로드 실패: " + error.message;
-    return;
-  }
-  items = data || [];
-  renderList();
-  $("note").textContent = "실시간으로 다른 사람들과 공유 중입니다.";
+function load(){
+  if(!sb)return;
+  sb.from("places").select("*").order("created_at",{ascending:false}).then(function(x){
+    if(x.error){$("note").textContent="목록을 불러오지 못했어요.";return}
+    items=x.data.map(function(r){r.at=Date.parse(r.created_at);return r});
+    $("note").textContent="링크를 받은 모두가 함께 보고 등록해요. 수정은 내가 등록한 맛집만 할 수 있어요.";
+    renderList();
+  });
 }
-
-async function remove(id){
-  const { error } = await db.from('restaurants').delete().eq('id', id);
-  if (error) {
-    alert("삭제 실패: " + error.message);
-    return;
-  }
-  loadData();
-}
-
-async function save(){
+function save(){
   var name=$("fName").value.trim();if(!name){$("fName").focus();return}
-  var id=$("fId").value;
-  var payload={
-    name: name,
-    category: $("fCat").value,
-    address: $("fLoc").value.trim(),
-    menu: $("fMenu").value.trim(),
-    memo: $("fMemo").value.trim(),
-    rating: rating
-  };
-
-  let error;
-  if (id) {
-    ({ error } = await db.from('restaurants').update(payload).eq('id', id));
-  } else {
-    ({ error } = await db.from('restaurants').insert([payload]));
-  }
-
-  if (error) {
-    alert("저장 실패: " + error.message);
-    return;
-  }
-
-  $("dlg").close();
-  loadData();
+  if(!sb||!uid){$("note").textContent="서버에 연결되지 않았어요. 새로고침 후 다시 해주세요.";$("dlg").close();return}
+  var p={name:name,cat:$("fCat").value,loc:$("fLoc").value.trim(),menu:$("fMenu").value.trim(),memo:$("fMemo").value.trim(),rating:rating,photo:photo};
+  $("save").disabled=true;
+  var r=editId?sb.from("places").update(p).eq("id",editId):sb.from("places").insert(p);
+  r.then(function(x){
+    $("save").disabled=false;
+    if(x.error){$("note").textContent="저장하지 못했어요: "+x.error.message;return}
+    $("dlg").close();load();
+  });
 }
-
-function openForm(item){
-  if (item) {
-    $("dlg-title").textContent = "맛집 수정";
-    $("fId").value = item.id;
-    $("fName").value = item.name || "";
-    $("fCat").value = item.category || item.cat || "한식";
-    $("fLoc").value = item.address || item.loc || "";
-    $("fMenu").value = item.menu || "";
-    $("fMemo").value = item.memo || "";
-    rating = item.rating || 5;
-    $("save").textContent = "수정하기";
-  } else {
-    $("dlg-title").textContent = "맛집 등록";
-    $("fId").value = "";
-    ["fName","fLoc","fMenu","fMemo"].forEach(function(i){$(i).value=""});
-    rating=5;
-    $("fCat").value = "한식";
-    $("save").textContent = "등록하기";
-  }
-  drawStars();$("dlg").showModal();
+function openEdit(p){
+  editId=p.id;photo=p.photo||"";pid=p.pid||"";$("fPhoto").value="";showPrev();$("fName").value=p.name||"";$("fLoc").value=p.loc||"";$("fMenu").value=p.menu||"";$("fMemo").value=p.memo||"";$("fCat").value=p.cat||"기타";
+  rating=p.rating||5;drawStars();$("dTitle").textContent="맛집 수정";$("save").textContent="수정 저장";$("dlg").showModal();
 }
-
+function openForm(){
+  editId=null;photo="";pid="";$("fPhoto").value="";showPrev();$("dTitle").textContent="맛집 등록";$("save").textContent="등록하기";
+  ["fName","fLoc","fMenu","fMemo"].forEach(function(i){$(i).value=""});
+  rating=5;drawStars();$("dlg").showModal();
+}
 function drawStars(){
   var box=$("fStars");box.textContent="";
   for(var i=1;i<=5;i++)(function(n){var s=el("span",n<=rating?"on":"","★");s.onclick=function(){rating=n;drawStars()};box.appendChild(s)})(i);
 }
-
+function showPrev(){var i=$("fPrev");if(photo){i.src=photo;i.hidden=false}else{i.hidden=true;i.removeAttribute("src")}}
+$("fPhoto").onchange=function(){
+  var f=this.files[0];if(!f)return;
+  var u=URL.createObjectURL(f),im=new Image();
+  im.onload=function(){
+    var s=Math.min(1,1024/Math.max(im.width,im.height)),cv=document.createElement("canvas");
+    cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);
+    cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);
+    if(!sb||!uid){$("note").textContent="서버에 연결되지 않아 사진을 올릴 수 없어요.";return}
+    cv.toBlob(function(b){
+      var path=uid+"/"+Date.now()+".jpg";
+      $("save").disabled=true;
+      sb.storage.from("photos").upload(path,b,{contentType:"image/jpeg"}).then(function(x){
+        $("save").disabled=false;
+        if(x.error){$("note").textContent="사진을 올리지 못했어요.";return}
+        photo=sb.storage.from("photos").getPublicUrl(path).data.publicUrl;showPrev();
+      });
+    },"image/jpeg",0.8);
+  };
+  im.onerror=function(){URL.revokeObjectURL(u)};im.src=u;
+};
 CATS.forEach(function(c){var o=el("option",null,c);o.value=c;$("fCat").appendChild(o)});
-$("add").onclick=function(){openForm()};$("save").onclick=save;$("cancel").onclick=function(){$("dlg").close()};
-$("q").oninput=renderList;
-renderChips();
-loadData();
-
-// 실시간 동기화 구독
-db.channel('restaurants-changes')
-  .on('postgres_changes', { event: '*', schema: 'public', table: 'restaurants' }, () => {
-    loadData();
-  })
-  .subscribe();
-
+$("add").onclick=openForm;$("save").onclick=save;$("cancel").onclick=function(){$("dlg").close()};
+["input","keyup","change","search","compositionend"].forEach(function(ev){$("q").addEventListener(ev,function(){renderList()})});
+$("q").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();this.blur()}});
+renderChips();renderList();
+$("note").textContent="연결 중…";
+if(!window.supabase||SB_URL.indexOf("http")!==0){$("note").textContent="설정이 필요해요: 파일 위쪽의 SB_URL, SB_KEY를 입력해주세요."}
+else{
+  sb=supabase.createClient(SB_URL,SB_KEY);
+  sb.auth.getSession().then(function(r){
+    if(r.data&&r.data.session)return r.data.session;
+    return sb.auth.signInAnonymously().then(function(x){if(x.error)throw x.error;return x.data.session});
+  }).then(function(ses){uid=ses.user.id;load()}).catch(function(e){$("note").textContent="로그인 연결 실패: "+(e.message||e);load()});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)load()});
+}
 })();
 </script>
 </body>
